@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jpquant · 日股量化数据台</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">JP</div>
+      <div>
+        <div class="brand-name">jpquant</div>
+        <div class="brand-sub">日股量化数据台</div>
+      </div>
+    </div>
+
+    <nav id="menu">
+      <div class="menu-group">总览</div>
+      <a class="menu-item active" data-view="overview"><span class="ico">◧</span>数据总览</a>
+      <div class="menu-group">行情</div>
+      <a class="menu-item" data-view="kline"><span class="ico">◔</span>个股 K 线</a>
+      <a class="menu-item" data-view="compare"><span class="ico">◇</span>多股对比</a>
+      <div class="menu-group">研究</div>
+      <a class="menu-item" data-view="factors"><span class="ico">⊞</span>因子面板</a>
+      <a class="menu-item" data-view="backtest"><span class="ico">↗</span>回测</a>
+      <div class="menu-group">资金面</div>
+      <a class="menu-item" data-view="margin"><span class="ico">⇄</span>信用残高</a>
+      <a class="menu-item" data-view="short"><span class="ico">▤</span>空卖比率</a>
+      <a class="menu-item" data-view="macro"><span class="ico">⌁</span>宏观序列</a>
+      <div class="menu-group">工具</div>
+      <a class="menu-item" data-view="catalog"><span class="ico">☰</span>数据目录</a>
+      <a class="menu-item" data-view="sql"><span class="ico">›_</span>SQL 查询台</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div id="mode-badge" class="badge">本地模式</div>
+      <div class="foot-note">DuckDB · 只读</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">数据总览</h1>
+        <p id="page-desc" class="page-desc">已采集数据的规模、覆盖区间与采集状态</p>
+      </div>
+      <div id="status-line" class="status-line"></div>
+    </header>
+    <section id="content" class="content"></section>
+  </main>
+</div>
+
+<script src="static/vendor/echarts.min.js"></script>
+<script src="static/static-data.js" onerror="void 0"></script>
+<script src="static/app.js"></script>
+</body>
+</html>
