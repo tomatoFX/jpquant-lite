@@ -1,0 +1,218 @@
+/* jpquant 数据台 — 浅色主题 */
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --ink: #111827;
+  --ink-2: #4b5563;
+  --ink-3: #9ca3af;
+  --line: #e5e7eb;
+  --line-2: #f0f1f3;
+  --accent: #2563eb;
+  --accent-soft: #eff4ff;
+  --up: #dc2626;
+  --down: #059669;
+  --warn: #d97706;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app { display: flex; min-height: 100vh; }
+
+/* ---------- 侧栏 ---------- */
+.sidebar {
+  width: 216px;
+  flex: 0 0 216px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 16px 16px;
+  border-bottom: 1px solid var(--line-2);
+}
+.logo {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--ink); color: #fff;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 12px; letter-spacing: .5px;
+}
+.brand-name { font-weight: 650; font-size: 14px; letter-spacing: .2px; }
+.brand-sub { color: var(--ink-3); font-size: 11px; margin-top: 1px; }
+
+#menu { padding: 8px 8px 20px; overflow-y: auto; flex: 1; }
+.menu-group {
+  font-size: 10.5px; color: var(--ink-3);
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 14px 8px 6px;
+}
+.menu-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px; border-radius: 7px;
+  color: var(--ink-2); text-decoration: none;
+  font-size: 13px; cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.menu-item .ico {
+  width: 16px; text-align: center; font-size: 12px; color: var(--ink-3);
+}
+.menu-item:hover { background: var(--line-2); color: var(--ink); }
+.menu-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.menu-item.active .ico { color: var(--accent); }
+.menu-item.disabled { opacity: .4; pointer-events: none; }
+
+.sidebar-foot {
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--line-2);
+}
+.badge {
+  display: inline-block; font-size: 11px;
+  padding: 3px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-weight: 600;
+}
+.badge.static { background: #fff7ed; color: var(--warn); }
+.foot-note { color: var(--ink-3); font-size: 11px; margin-top: 6px; }
+
+/* ---------- 主区 ---------- */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; padding: 20px 26px 14px;
+}
+.topbar h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.2px; }
+.page-desc { margin: 4px 0 0; color: var(--ink-3); font-size: 12.5px; }
+.status-line { color: var(--ink-3); font-size: 12px; text-align: right; white-space: nowrap; }
+
+.content { padding: 0 26px 40px; }
+
+/* ---------- 卡片 / 网格 ---------- */
+.grid { display: grid; gap: 12px; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 16px;
+}
+.card-label { color: var(--ink-3); font-size: 11.5px; letter-spacing: .02em; }
+.card-value { font-size: 22px; font-weight: 650; margin-top: 6px; letter-spacing: -.4px; }
+.card-meta { color: var(--ink-3); font-size: 11.5px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); margin-top: 12px;
+  overflow: hidden;
+}
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line-2);
+}
+.panel-title { font-weight: 620; font-size: 13.5px; }
+.panel-sub { color: var(--ink-3); font-size: 11.5px; margin-left: 8px; font-weight: 400; }
+.panel-body { padding: 14px 16px; }
+.panel-body.flush { padding: 0; }
+
+/* ---------- 表单控件 ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+label.fld { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 12px; }
+select, input[type="text"], input[type="date"], input[type="number"], textarea {
+  font: inherit; font-size: 12.5px;
+  color: var(--ink); background: #fff;
+  border: 1px solid var(--line); border-radius: 7px;
+  padding: 6px 9px; outline: none;
+  transition: border-color .12s, box-shadow .12s;
+}
+select:focus, input:focus, textarea:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.09);
+}
+select { min-width: 110px; cursor: pointer; }
+button {
+  font: inherit; font-size: 12.5px; font-weight: 600;
+  padding: 6px 14px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  transition: all .12s;
+}
+button:hover { border-color: var(--ink-3); color: var(--ink); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: #1d4ed8; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- 表格 ---------- */
+.tbl-wrap { overflow: auto; max-height: 520px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: #fbfbfc; color: var(--ink-3); font-weight: 600;
+  text-align: left; padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap; font-size: 11.5px;
+}
+tbody td {
+  padding: 8px 12px; border-bottom: 1px solid var(--line-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+tbody tr:hover { background: #fcfcfd; }
+td.num, th.num { text-align: right; }
+.pos { color: var(--up); }
+.neg { color: var(--down); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+
+/* ---------- 图表 ---------- */
+.chart { width: 100%; height: 340px; }
+.chart.sm { height: 260px; }
+.chart.lg { height: 420px; }
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 1100px) { .chart-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 杂项 ---------- */
+.hint { color: var(--ink-3); font-size: 12px; line-height: 1.7; }
+.pill {
+  display: inline-block; font-size: 11px; padding: 2px 7px;
+  border-radius: 999px; background: var(--line-2); color: var(--ink-2);
+}
+.pill.ok { background: #ecfdf5; color: var(--down); }
+.pill.skip { background: #fffbeb; color: var(--warn); }
+.pill.fail { background: #fef2f2; color: var(--up); }
+.empty {
+  padding: 40px; text-align: center; color: var(--ink-3); font-size: 13px;
+}
+.loading { padding: 40px; text-align: center; color: var(--ink-3); font-size: 13px; }
+.err {
+  margin: 12px 0; padding: 12px 14px; border-radius: 8px;
+  background: #fef2f2; color: #991b1b; font-size: 12.5px; line-height: 1.6;
+}
+.kv { display: flex; gap: 18px; flex-wrap: wrap; color: var(--ink-2); font-size: 12px; }
+.kv b { color: var(--ink); font-weight: 620; }
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px; margin-top: 4px;
+}
+.stat {
+  background: #fbfbfc; border: 1px solid var(--line-2);
+  border-radius: 8px; padding: 10px 12px;
+}
+.stat-k { color: var(--ink-3); font-size: 11px; }
+.stat-v { font-size: 16px; font-weight: 620; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+/* 覆盖时间轴（DOM 条形，替代 ECharts 区间图） */
+.tl { padding: 4px 2px 0; }
+.tl-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.tl-label { flex: 0 0 92px; text-align: right; font-size: 12px; color: var(--ink-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-track { position: relative; flex: 1; height: 12px; background: #f4f6f9; border-radius: 3px; overflow: hidden; }
+.tl-track i { position: absolute; top: 1px; height: 10px; background: #bfdbfe; border-radius: 3px; }
+.tl-axis { position: relative; margin: 2px 0 0 102px; height: 16px; border-top: 1px solid #e5e7eb; }
+.tl-axis span { position: absolute; top: 3px; transform: translateX(-50%); font-size: 11px; color: #9ca3af; }
